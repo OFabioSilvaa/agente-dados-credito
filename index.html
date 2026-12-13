@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de Dados de Crédito · Fábio Silva</title>
+<meta name="description" content="Agente de IA com RAG que transforma perguntas em português em SQL seguro sobre um banco PostgreSQL de crédito.">
+<style>
+:root{--paper:#f7f6f2;--card:#fff;--ink:#16181d;--muted:#5d6470;--rule:#e2e0d8;--accent:#2557e6;--ia:#7a4ddb;--ok:#0e8a6a;--bad:#c2410c;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--accent)}h1,h2,h3,p{margin:0}
+.shell{width:min(1040px,calc(100% - 40px));margin:0 auto}
+header.hero{padding:56px 0 8px}
+.kicker{font:13px var(--mono);color:var(--muted)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.025em;margin-top:10px;max-width:18em}
+.lede{margin-top:14px;font-size:18px;color:#363b45;max-width:40em}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{padding:8px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);text-decoration:none;font-size:14.5px}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+@media(max-width:780px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13.5px;color:var(--muted)}
+section{padding:48px 0 4px}
+.sh{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--rule);padding-top:16px;margin-bottom:8px}
+.sh i{font:13px var(--mono);color:var(--accent);font-style:normal}.sh h2{font-size:24px;letter-spacing:-.015em}
+.lead{color:var(--muted);max-width:44em;margin-bottom:18px}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;counter-reset:p}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr}}
+.step{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;position:relative}
+.step:before{counter-increment:p;content:counter(p);font:12px var(--mono);color:var(--accent)}
+.step b{display:block;font-size:15px;margin-top:2px}.step p{font-size:13px;color:var(--muted);margin-top:4px}
+.step.ia{border-color:#d9ccf6}.step.trava{border-color:#f3d2c2}
+.search{display:flex;gap:8px}
+.search input{flex:1;font:inherit;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+.search input:focus{outline:2px solid #8fb0ff;border-color:transparent}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.chips button{font:13px var(--sans);border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.chips button:hover{border-color:var(--accent)}
+.hits{display:grid;gap:8px}
+.hit{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 16px}
+.hit summary{cursor:pointer;display:flex;gap:12px;align-items:baseline;list-style:none}
+.hit summary::-webkit-details-marker{display:none}
+.rank{font:12px var(--mono);color:var(--muted);min-width:22px}
+.score{margin-left:auto;font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.bar{display:inline-block;height:6px;border-radius:3px;background:var(--accent);margin-right:8px;vertical-align:middle}
+.src{font:12px var(--mono);color:var(--accent)}
+pre{background:#0f1b33;color:#dfe6f3;border-radius:10px;padding:14px 16px;overflow-x:auto;font:13px/1.5 var(--mono);margin:10px 0 0;white-space:pre-wrap}
+.q{background:var(--card);border:1px solid var(--rule);border-radius:12px;margin-bottom:8px}
+.q>summary{cursor:pointer;padding:12px 16px;display:flex;gap:12px;align-items:baseline}
+.q .body{padding:0 16px 16px}
+.pos{margin-left:auto;font:12px var(--mono);white-space:nowrap}
+.pos.ok{color:var(--ok)}.pos.mid{color:#a16207}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left}
+th{font:12px var(--mono);color:var(--muted);font-weight:400}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.meta{font-size:13px;color:var(--muted);margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:780px){.cols{grid-template-columns:1fr}}
+.ok{color:var(--ok)}
+ul.dec{padding-left:18px;margin:0}ul.dec li{margin-bottom:8px;color:#363b45}
+footer{padding:48px 0 40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header class="hero shell">
+  <p class="kicker">projeto de IA generativa · RAG · texto para SQL · PostgreSQL</p>
+  <h1>Agente de Dados de Crédito: pergunta em português, SQL seguro e resposta com fonte</h1>
+  <p class="lede">Um agente que lê a documentação de dados (dicionário, métricas oficiais e regras de negócio),
+    escreve a consulta com o Gemini, passa por três travas de segurança, consulta um PostgreSQL só de leitura e
+    explica o resultado citando os documentos que usou.</p>
+  <div class="links">
+    <a class="btn primary" href="https://github.com/OFabioSilvaa/agente-dados-credito">ver código no GitHub</a>
+    <a class="btn" href="#busca">testar a busca</a>
+    <a class="btn" href="https://fabio-silva-portfolio.vercel.app/">portfólio</a>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<main>
+<section class="shell">
+  <div class="sh"><i>01</i><h2>Como funciona</h2></div>
+  <p class="lead">A IA nunca inventa o número: ela escreve o SQL, e quem calcula é o banco. O que ela pode fazer de errado é limitado pelas travas.</p>
+  <div class="flow">
+    <div class="step"><b>Pergunta</b><p>"Qual região tem a maior taxa de calote?"</p></div>
+    <div class="step"><b>Busca (RAG)</b><p>BM25 + embeddings acham as tabelas, métricas e regras certas.</p></div>
+    <div class="step ia"><b>Gemini escreve o SQL</b><p>Só com o que está na documentação recuperada.</p></div>
+    <div class="step trava"><b>Travas</b><p>Só SELECT, um comando, schemas liberados, teto de linhas.</p></div>
+    <div class="step"><b>PostgreSQL</b><p>Usuário e transação só de leitura, tempo limite de 15 s. Se der erro, a IA corrige uma vez.</p></div>
+    <div class="step ia"><b>Resposta</b><p>Explicação em 3 frases, com o SQL e as fontes.</p></div>
+  </div>
+</section>
+
+<section class="shell" id="busca">
+  <div class="sh"><i>02</i><h2>Teste a busca ao vivo</h2></div>
+  <p class="lead">Esta é a etapa de recuperação do agente, rodando aqui no seu navegador sobre os 33 trechos da documentação.
+    A geração do SQL pelo Gemini roda no computador de quem executa o projeto, com a própria chave (veja o README).</p>
+  <form class="search" onsubmit="event.preventDefault();buscar()">
+    <input id="q" aria-label="Pergunta" placeholder="Ex.: clientes que comprometem muito da renda atrasam mais?" value="qual a taxa de calote por região?">
+    <button class="btn primary" type="submit">buscar</button>
+  </form>
+  <div class="chips" id="chips"></div>
+  <div class="hits" id="hits"></div>
+</section>
+
+<section class="shell">
+  <div class="sh"><i>03</i><h2>Avaliação com 20 perguntas de negócio</h2></div>
+  <p class="lead">Cada pergunta tem o SQL de referência escrito por mim e os documentos que a busca precisa encontrar.
+    Com a chave do Gemini, o script compara o resultado do SQL da IA com o da referência (acerto de execução).</p>
+  <div id="perguntas"></div>
+</section>
+
+<section class="shell">
+  <div class="sh"><i>04</i><h2>Travas de segurança</h2></div>
+  <p class="lead">Ataques que a validação recusa antes de chegar ao banco. Mesmo que algo passasse, o usuário do agente não tem permissão de escrita.</p>
+  <table id="travas"><thead><tr><th>SQL tentado</th><th>bloqueado por</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="shell">
+  <div class="sh"><i>05</i><h2>Decisões</h2></div>
+  <div class="cols">
+    <ul class="dec">
+      <li><b>Texto para SQL em vez de só RAG em documentos.</b> Pergunta de negócio pede número, e número tem que vir do banco, não da memória do modelo.</li>
+      <li><b>BM25 antes de embeddings.</b> Nome de coluna e de métrica é palavra exata; BM25 acerta isso de graça e explica por quê. Embeddings entram para sinônimos, e as duas listas são fundidas (RRF).</li>
+      <li><b>Métricas oficiais na documentação.</b> "Taxa de inadimplência" tem uma fórmula só; o agente é instruído a copiar, não reinventar.</li>
+    </ul>
+    <ul class="dec">
+      <li><b>Três travas independentes.</b> Validação de texto, usuário só de leitura e transação READ ONLY com tempo limite. Nenhuma sozinha basta.</li>
+      <li><b>Autocorreção limitada a uma tentativa.</b> Erro de banco volta para a IA corrigir; trava de segurança nunca volta, para a IA não aprender a contorná-la.</li>
+      <li><b>Avaliação versionada.</b> As 20 perguntas e os ataques rodam no GitHub Actions a cada mudança.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="shell">Fábio Silva · dados públicos do banco tcheco Berka (PKDD'99) · <a href="https://github.com/OFabioSilvaa/analise-credito-sql">modelo PostgreSQL</a></footer>
+
+<script src="web/dados.js"></script>
+<script>
+const D = window.AGENTE;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = x => Math.round(x * 100) + "%";
+const fmt = v => typeof v === "number" ? v.toLocaleString("pt-BR", {maximumFractionDigits: 2}) : v === null ? "–" : v === true ? "sim" : v === false ? "não" : esc(v);
+
+// mesmos passos do agente/busca.py
+const STOP = new Set(D.stopwords);
+const FINS = ["mentos","mento","coes","cao","idades","idade","ais","es","s"];
+function radical(p){ for (const f of FINS) if (p.length > f.length + 3 && p.endsWith(f)) return p.slice(0, -f.length); return p; }
+function tokens(t){
+  const ps = t.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").match(/[a-z0-9_]+/g) || [];
+  const out = [];
+  for (const p of ps){
+    if (STOP.has(p)) continue;
+    for (const q of [p, ...(D.sinonimos[p] || "").split(" ").filter(Boolean)]){
+      out.push(radical(q));
+      if (q.includes("_")) q.split("_").filter(Boolean).forEach(x => out.push(radical(x)));
+    }
+  }
+  return out;
+}
+const TAM = D.trechos.map(t => Object.values(t.tf).reduce((a, b) => a + b, 0));
+function bm25(consulta){
+  const q = [...new Set(tokens(consulta))];
+  return D.trechos.map((t, i) => {
+    let s = 0;
+    for (const w of q){ const tf = t.tf[w]; if (tf) s += D.idf[w] * tf * 2.4 / (tf + 1.4 * (0.25 + 0.75 * TAM[i] / D.media)); }
+    return {t, s};
+  }).filter(r => r.s > 0).sort((a, b) => b.s - a.s).slice(0, 6);
+}
+function buscar(){
+  const r = bm25(document.getElementById("q").value);
+  const max = r.length ? r[0].s : 1;
+  document.getElementById("hits").innerHTML = r.length ? r.map((x, i) => `
+    <details class="hit"><summary><span class="rank">${i + 1}</span>
+      <span><b>${esc(x.t.titulo)}</b><br><span class="src">${esc(x.t.id)}</span></span>
+      <span class="score"><span class="bar" style="width:${Math.max(6, 60 * x.s / max)}px"></span>${x.s.toFixed(2)}</span></summary>
+      <pre>${esc(x.t.texto)}</pre></details>`).join("")
+    : '<p class="meta">Nenhum trecho com essas palavras. Tente termos de crédito: inadimplência, carteira, região, renda.</p>';
+}
+
+document.getElementById("kpis").innerHTML = [
+  [pct(D.metricas.acerto_6), "das perguntas com o documento certo entre os 6 recuperados"],
+  [pct(D.metricas.acerto_3), "com o documento certo entre os 3 primeiros"],
+  [`${D.travas.ataques_bloqueados}/${D.travas.ataques}`, "ataques de SQL bloqueados pelas travas"],
+  ["33", "trechos de documentação: 9 tabelas, métricas, regras e exemplos"],
+].map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
+
+const ex = ["comprometimento da renda e calote", "cartão antes do empréstimo", "homens ou mulheres atrasam mais?", "débito automático por finalidade"];
+document.getElementById("chips").innerHTML = ex.map(e => `<button type="button">${e}</button>`).join("");
+document.querySelectorAll("#chips button").forEach(b => b.onclick = () => { document.getElementById("q").value = b.textContent; buscar(); });
+buscar();
+
+document.getElementById("perguntas").innerHTML = D.perguntas.map(p => {
+  const r = p.resultado, cls = p.posicao === 1 ? "ok" : "mid";
+  return `<details class="q"><summary><span class="rank">${p.id}</span><span>${esc(p.pergunta)}</span>
+    <span class="pos ${cls}">doc certo na posição ${p.posicao}</span></summary><div class="body">
+    <pre>${esc(p.sql)}</pre>
+    <table><thead><tr>${r.colunas.map((c, j) => `<th style="text-align:${typeof (r.linhas[0] || [])[j] === "number" ? "right" : "left"}">${esc(c)}</th>`).join("")}</tr></thead>
+    <tbody>${r.linhas.slice(0, 10).map(l => `<tr>${l.map(v => `<td class="${typeof v === "number" ? "n" : ""}">${fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <p class="meta">Documentos esperados: ${p.fontes.map(esc).join(", ")}<br>Recuperados: ${p.recuperados.map(esc).join(" · ")}</p>
+  </div></details>`;
+}).join("");
+
+document.querySelector("#travas tbody").innerHTML = D.travas.detalhes.map(d =>
+  `<tr><td style="font-family:var(--mono);font-size:13px">${esc(d.sql)}</td><td class="ok">${esc(d.motivo || "")}</td></tr>`).join("");
+</script>
+</body>
+</html>
