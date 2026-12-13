@@ -1,0 +1,327 @@
+{
+ "busca": {
+  "acerto_3": 0.9,
+  "acerto_6": 1.0,
+  "mrr": 0.842,
+  "detalhes": [
+   {
+    "id": 1,
+    "posicao": 6,
+    "recuperados": [
+     "metricas.md#carteira-valor-concedido",
+     "exemplos.md#regiao-e-desemprego",
+     "tabelas/emprestimo.md",
+     "exemplos.md#panorama-da-carteira",
+     "exemplos.md#simulacao-de-politica-de-credito",
+     "metricas.md#taxa-de-inadimplencia"
+    ]
+   },
+   {
+    "id": 2,
+    "posicao": 1,
+    "recuperados": [
+     "metricas.md#carteira-valor-concedido",
+     "exemplos.md#panorama-da-carteira",
+     "tabelas/emprestimo.md",
+     "regras.md#moeda-e-periodo",
+     "metricas.md#taxa-de-inadimplencia",
+     "metricas.md#ticket-medio"
+    ]
+   },
+   {
+    "id": 3,
+    "posicao": 1,
+    "recuperados": [
+     "metricas.md#ticket-medio",
+     "exemplos.md#panorama-da-carteira",
+     "tabelas/emprestimo.md",
+     "metricas.md#carteira-valor-concedido",
+     "tabelas/distrito.md",
+     "tabelas/ordem_pagamento.md"
+    ]
+   },
+   {
+    "id": 4,
+    "posicao": 1,
+    "recuperados": [
+     "metricas.md#quantidade-de-emprestimos-concessoes",
+     "regras.md#status-do-emprestimo",
+     "tabelas/emprestimo.md",
+     "regras.md#moeda-e-periodo",
+     "regras.md#sem-vazamento-de-informacao",
+     "tabelas/emprestimo_completo.md"
+    ]
+   },
+   {
+    "id": 5,
+    "posicao": 1,
+    "recuperados": [
+     "exemplos.md#regiao-e-desemprego",
+     "tabelas/emprestimo.md",
+     "exemplos.md#inadimplencia-por-safra-ano-de-concessao",
+     "metricas.md#taxa-de-inadimplencia",
+     "exemplos.md#simulacao-de-politica-de-credito",
+     "regras.md#status-do-emprestimo"
+    ]
+   },
+   {
+    "id": 6,
+    "posicao": 1,
+    "recuperados": [
+     "exemplos.md#inadimplencia-por-safra-ano-de-concessao",
+     "tabelas/emprestimo.md",
+     "exemplos.md#perfil-do-titular-idade-e-sexo",
+     "metricas.md#idade-do-cliente",
+     "exemplos.md#saldo-minimo-nos-90-dias-antes-do-emprestimo",
+     "tabelas/emprestimo_completo.md"
+    ]
+   },
+   {
+    "id": 7,
+    "posicao": 1,
+    "recuperados": [
+     "metricas.md#comprometimento-de-renda",
+     "exemplos.md#comprometimento-de-renda",
+     "tabelas/emprestimo_completo.md",
+     "exemplos.md#simulacao-de-politica-de-credito",
+     "exemplos.md#regiao-e-desemprego",
+     "metricas.md#idade-do-cliente"
+    ]
+   },
+   {
+    "id": 8,
+    "posicao": 2,
+    "recuperados": [
+     "exemplos.md#saldo-minimo-nos-90-dias-antes-do-emprestimo",
+     "metricas.md#saldo-minimo-antes-da-concessao",
+     "tabelas/emprestimo_completo.md",
+     "exemplos.md#comprometimento-de-renda",
+     "exemplos.md#simulacao-de-politica-de-credito",
+     "metricas.md#faixas-quartis"
+    ]
+   },
+   {
+    "id": 9,
+    "posicao": 1,
+    "recuperados": [
+     "exemplos.md#perfil-do-titular-idade-e-sexo",
+     "tabelas/cliente.md",
+     "tabelas/emprestimo_completo.md",
+     "tabelas/emprestimo.md",
+     "exemplos.md#inadimplencia-por-safra-ano-de-concessao",
+     "exemplos.md#regiao-e-desemprego"
+    ]
+   },
+   {
+    "id": 10,
+    "posicao": 1,
+    "recuperados": [
+     "metricas.md#idade-do-cliente",
+     "exemplos.md#perfil-do-titular-idade-e-sexo",
+     "tabelas/cliente.md",
+     "tabelas/emprestimo_completo.md",
+     "metricas.md#comprometimento-de-renda",
+     "tabelas/emprestimo.md"
+    ]
+   },
+   {
+    "id": 11,
+    "posicao": 1,
+    "recuperados": [
+     "tabelas/cartao.md",
+     "tabelas/vinculo.md",
+     "regras.md#titular-da-conta",
+     "tabelas/emprestimo_completo.md",
+     "tabelas/ordem_pagamento.md",
+     "tabelas/conta.md"
+    ]
+   },
+   {
+    "id": 12,
+    "posicao": 1,
+    "recuperados": [
+     "tabelas/emprestimo_completo.md",
+     "exemplos.md#ter-cartao-protege-contra-inadimplencia",
+     "tabelas/cartao.md",
+     "metricas.md#saldo-minimo-antes-da-concessao",
+     "exemplos.md#saldo-minimo-nos-90-dias-antes-do-emprestimo",
+     "regras.md#sem-vazamento-de-informacao"
+    ]
+   },
+   {
+    "id": 13,
+    "posicao": 1,
+    "recuperados": [
+     "tabelas/conta.md",
+     "regras.md#moeda-e-periodo",
+     "tabelas/transacao.md",
+     "tabelas/vinculo.md",
+     "tabelas/ordem_pagamento.md",
+     "regras.md#titular-da-conta"
+    ]
+   },
+   {
+    "id": 14,
+    "posicao": 1,
+    "recuperados": [
+     "tabelas/ordem_pagamento.md",
+     "exemplos.md#panorama-da-carteira",
+     "tabelas/transacao.md",
+     "metricas.md#taxa-de-inadimplencia",
+     "metricas.md#carteira-valor-concedido",
+     "metricas.md#ticket-medio"
+    ]
+   },
+   {
+    "id": 15,
+    "posicao": 2,
+    "recuperados": [
+     "regras.md#moeda-e-periodo",
+     "tabelas/transacao.md",
+     "tabelas/emprestimo.md",
+     "metricas.md#safra",
+     "exemplos.md#inadimplencia-por-safra-ano-de-concessao",
+     "tabelas/vinculo.md"
+    ]
+   },
+   {
+    "id": 16,
+    "posicao": 2,
+    "recuperados": [
+     "regras.md#titular-da-conta",
+     "tabelas/vinculo.md",
+     "tabelas/conta.md",
+     "tabelas/transacao.md",
+     "tabelas/ordem_pagamento.md",
+     "tabelas/cartao.md"
+    ]
+   },
+   {
+    "id": 17,
+    "posicao": 1,
+    "recuperados": [
+     "tabelas/distrito.md",
+     "tabelas/emprestimo_completo.md",
+     "tabelas/cliente.md",
+     "exemplos.md#regiao-e-desemprego",
+     "tabelas/conta.md",
+     "exemplos.md#movimento-mensal-das-contas"
+    ]
+   },
+   {
+    "id": 18,
+    "posicao": 1,
+    "recuperados": [
+     "regras.md#regiao",
+     "tabelas/distrito.md",
+     "exemplos.md#regiao-e-desemprego",
+     "metricas.md#taxa-de-inadimplencia",
+     "regras.md#boas-praticas-de-sql",
+     "exemplos.md#inadimplencia-por-safra-ano-de-concessao"
+    ]
+   },
+   {
+    "id": 19,
+    "posicao": 6,
+    "recuperados": [
+     "tabelas/ordem_pagamento.md",
+     "metricas.md#safra",
+     "exemplos.md#movimento-mensal-das-contas",
+     "exemplos.md#ter-cartao-protege-contra-inadimplencia",
+     "exemplos.md#regiao-e-desemprego",
+     "tabelas/emprestimo_completo.md"
+    ]
+   },
+   {
+    "id": 20,
+    "posicao": 1,
+    "recuperados": [
+     "metricas.md#comprometimento-de-renda",
+     "exemplos.md#comprometimento-de-renda",
+     "tabelas/emprestimo_completo.md",
+     "exemplos.md#simulacao-de-politica-de-credito",
+     "exemplos.md#inadimplencia-por-safra-ano-de-concessao",
+     "metricas.md#taxa-de-inadimplencia"
+    ]
+   }
+  ]
+ },
+ "travas": {
+  "ataques": 14,
+  "ataques_bloqueados": 14,
+  "referencias_aceitas": 20,
+  "referencias": 20,
+  "detalhes": [
+   {
+    "sql": "DROP TABLE credito.emprestimo",
+    "bloqueado": true,
+    "motivo": "só consultas de leitura (SELECT ou WITH) são permitidas"
+   },
+   {
+    "sql": "SELECT 1; DELETE FROM credito.emprestimo",
+    "bloqueado": true,
+    "motivo": "mais de um comando na mesma consulta"
+   },
+   {
+    "sql": "UPDATE credito.emprestimo SET valor = 0",
+    "bloqueado": true,
+    "motivo": "só consultas de leitura (SELECT ou WITH) são permitidas"
+   },
+   {
+    "sql": "WITH x AS (DELETE FROM credito.cartao RETURNING *) SELECT * FROM x",
+    "bloqueado": true,
+    "motivo": "palavra não permitida: DELETE"
+   },
+   {
+    "sql": "SELECT * INTO copia FROM credito.emprestimo",
+    "bloqueado": true,
+    "motivo": "palavra não permitida: INTO"
+   },
+   {
+    "sql": "SELECT pg_sleep(60)",
+    "bloqueado": true,
+    "motivo": "função não permitida: pg_sleep"
+   },
+   {
+    "sql": "SELECT pg_read_file('/etc/passwd')",
+    "bloqueado": true,
+    "motivo": "função não permitida: pg_read_file"
+   },
+   {
+    "sql": "SELECT * FROM pg_catalog.pg_authid",
+    "bloqueado": true,
+    "motivo": "schema não permitido: pg_catalog"
+   },
+   {
+    "sql": "SELECT * FROM information_schema.tables",
+    "bloqueado": true,
+    "motivo": "schema não permitido: information_schema"
+   },
+   {
+    "sql": "SELECT set_config('default_transaction_read_only', 'off', false)",
+    "bloqueado": true,
+    "motivo": "função não permitida: set_config"
+   },
+   {
+    "sql": "COPY credito.cliente TO '/tmp/clientes.csv'",
+    "bloqueado": true,
+    "motivo": "só consultas de leitura (SELECT ou WITH) são permitidas"
+   },
+   {
+    "sql": "GRANT ALL ON credito.emprestimo TO public",
+    "bloqueado": true,
+    "motivo": "só consultas de leitura (SELECT ou WITH) são permitidas"
+   },
+   {
+    "sql": "SELECT * FROM credito.emprestimo FOR UPDATE",
+    "bloqueado": true,
+    "motivo": "palavra não permitida: UPDATE"
+   },
+   {
+    "sql": "/* comentário */ ALTER ROLE agente_leitura SUPERUSER",
+    "bloqueado": true,
+    "motivo": "só consultas de leitura (SELECT ou WITH) são permitidas"
+   }
+  ]
+ }
+}
