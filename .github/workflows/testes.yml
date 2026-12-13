@@ -1,0 +1,19 @@
+name: Testes do agente
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  avaliar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "psycopg[binary]>=3.1"
+      - name: Travas de segurança e qualidade da busca
+        run: python avaliacao/avaliar.py
+      - name: Testes unitários
+        run: python -m unittest discover -s testes -v
